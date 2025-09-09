@@ -281,6 +281,9 @@ async def cast_vote(vote_data: VoteCreate, current_user: User = Depends(get_curr
     if not election:
         raise HTTPException(status_code=404, detail="Election not found")
     
+    # Parse datetime fields from MongoDB
+    election = parse_datetime_from_mongo(election)
+    
     now = datetime.now(timezone.utc)
     if now < election["start_time"] or now > election["end_time"]:
         raise HTTPException(status_code=400, detail="Election is not active")
