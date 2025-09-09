@@ -334,6 +334,9 @@ async def get_election_results(election_id: str):
     if not election:
         raise HTTPException(status_code=404, detail="Election not found")
     
+    # Parse datetime fields from MongoDB
+    election = parse_datetime_from_mongo(election)
+    
     # Get all votes for this election
     votes = await db.votes.find({"election_id": election_id}).to_list(length=None)
     total_votes = len(votes)
