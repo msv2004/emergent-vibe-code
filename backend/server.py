@@ -48,6 +48,18 @@ def prepare_for_mongo(data):
                 data[key] = value.isoformat()
     return data
 
+def parse_datetime_from_mongo(data):
+    """Convert ISO string datetime fields back to datetime objects"""
+    if isinstance(data, dict):
+        for key, value in data.items():
+            if isinstance(value, str) and key in ['start_time', 'end_time', 'created_at', 'timestamp']:
+                try:
+                    # Parse ISO format datetime string
+                    data[key] = datetime.fromisoformat(value.replace('Z', '+00:00'))
+                except (ValueError, AttributeError):
+                    pass  # Keep original value if parsing fails
+    return data
+
 # Models
 class User(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
