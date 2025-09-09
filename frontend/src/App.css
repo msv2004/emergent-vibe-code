@@ -423,6 +423,50 @@ button, input, select, textarea, .card-hover {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
+/* Election-themed logo styling */
+.election-logo {
+  background: linear-gradient(135deg, var(--mono-white) 0%, var(--mono-gray-200) 100%);
+  box-shadow: 
+    0 4px 8px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  position: relative;
+}
+
+.election-logo::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  border-radius: inherit;
+  z-index: -1;
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Indian flag inspired gradients */
+.indian-gradient {
+  background: linear-gradient(135deg, #ff9933 0%, #ffffff 50%, #138808 100%);
+}
+
+.saffron-gradient {
+  background: linear-gradient(135deg, #ff9933 0%, #ffcc99 100%);
+}
+
+.green-gradient {
+  background: linear-gradient(135deg, #138808 0%, #90ee90 100%);
+}
+
 /* Enhanced modal backgrounds */
 .modal-backdrop {
   background: rgba(10, 10, 10, 0.8);
