@@ -411,7 +411,22 @@ async def verify_vote(vote_id: str):
 @api_router.get("/blockchain")
 async def get_blockchain():
     blocks = await db.blocks.find().sort("index", 1).to_list(length=None)
-    return {"chain": blocks, "length": len(blocks)}
+    
+    # Convert MongoDB ObjectId to string and handle datetime serialization
+    serializable_blocks = []
+    for block in blocks:
+        # Remove MongoDB ObjectId field
+        if "_id" in block:
+            del block["_id"]
+        
+        # Parse and convert datetime fields to ISO strings for JSON serialization
+        block = parse_datetime_from_mongo(block)
+        if isinstance(block.get("timestamp"), datetime):
+            block["timestamp"] = block["timestamp"].isoformat()
+        
+        serializable_blocks.append(block)
+    
+    return {"chain": serializable_blocks, "length": len(serializable_blocks)}
 
 @api_router.get("/user/votes")
 async def get_user_votes(current_user: User = Depends(get_current_user)):
