@@ -827,14 +827,32 @@ async def startup_event():
     existing_parties = await db.parties.count_documents({})
     if existing_parties == 0:
         sample_parties = [
-            Party(name="Bharatiya Janata Party", symbol="Lotus", description="India's largest political party"),
-            Party(name="Indian National Congress", symbol="Hand", description="One of India's oldest political parties"),
-            Party(name="Aam Aadmi Party", symbol="Broom", description="Anti-corruption political party"),
-            Party(name="Independent", symbol="Cricket Ball", description="Independent candidates"),
+            Party(name="Bharatiya Janata Party", symbol="Lotus", description="India's largest political party", category="national"),
+            Party(name="Indian National Congress", symbol="Hand", description="One of India's oldest political parties", category="national"),
+            Party(name="Aam Aadmi Party", symbol="Broom", description="Anti-corruption political party", category="regional", region="Delhi"),
+            Party(name="All India Trinamool Congress", symbol="Flower", description="West Bengal regional party", category="regional", region="West Bengal"),
+            Party(name="Dravida Munnetra Kazhagam", symbol="Rising Sun", description="Tamil Nadu regional party", category="regional", region="Tamil Nadu"),
+            Party(name="Shiv Sena", symbol="Bow and Arrow", description="Maharashtra regional party", category="regional", region="Maharashtra"),
+            Party(name="Independent", symbol="Cricket Ball", description="Independent candidates", category="national"),
         ]
         
         for party in sample_parties:
             await db.parties.insert_one(prepare_for_mongo(party.dict()))
+    
+    # Create sample regions if don't exist
+    existing_regions = await db.regions.count_documents({})
+    if existing_regions == 0:
+        sample_regions = [
+            Region(name="New Delhi", state="Delhi", type="constituency", description="Parliamentary constituency in Delhi"),
+            Region(name="Mumbai North", state="Maharashtra", type="constituency", description="Parliamentary constituency in Mumbai"),
+            Region(name="Chennai Central", state="Tamil Nadu", type="constituency", description="Parliamentary constituency in Chennai"),
+            Region(name="Kolkata North", state="West Bengal", type="constituency", description="Parliamentary constituency in Kolkata"),
+            Region(name="Bangalore South", state="Karnataka", type="constituency", description="Parliamentary constituency in Bangalore"),
+            Region(name="Hyderabad", state="Telangana", type="constituency", description="Parliamentary constituency in Hyderabad"),
+        ]
+        
+        for region in sample_regions:
+            await db.regions.insert_one(prepare_for_mongo(region.dict()))
 
 # Include the router in the main app
 app.include_router(api_router)
