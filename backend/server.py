@@ -580,9 +580,13 @@ async def get_election(election_id: str):
 
 @api_router.post("/vote")
 async def cast_vote(vote_data: VoteCreate, current_user: User = Depends(get_current_user)):
-    # Check if user is verified (has Aadhar)
-    if not current_user.is_verified and current_user.aadhar_number:
-        raise HTTPException(status_code=400, detail="Please verify your Aadhar number first")
+    # Check if user has Aadhar number
+    if not current_user.aadhar_number:
+        raise HTTPException(status_code=400, detail="Aadhar number required for voting. Please update your profile.")
+    
+    # Check if user is verified (has completed Aadhar OTP verification)
+    if not current_user.is_verified:
+        raise HTTPException(status_code=400, detail="Please verify your Aadhar number with OTP before voting")
     
     # Check if election exists and is active
     election = await db.elections.find_one({"id": vote_data.election_id})
@@ -625,6 +629,7 @@ async def cast_vote(vote_data: VoteCreate, current_user: User = Depends(get_curr
         "election_id": vote.election_id,
         "candidate_id": vote.candidate_id,
         "voter_id": vote.voter_id,
+        "voter_aadhar": current_user.aadhar_number[-4:],  # Store only last 4 digits for privacy
         "timestamp": vote.timestamp.isoformat()
     }
     
@@ -634,7 +639,7 @@ async def cast_vote(vote_data: VoteCreate, current_user: User = Depends(get_curr
     # Store vote
     await db.votes.insert_one(prepare_for_mongo(vote.dict()))
     
-    return {"message": "Vote cast successfully", "block_hash": block_hash, "vote_id": vote.id}
+    return {"message": "Vote cast successfully and recorded on blockchain", "block_hash": block_hash, "vote_id": vote.id}
 
 @api_router.get("/elections/{election_id}/results", response_model=ElectionResults)
 async def get_election_results(election_id: str):
