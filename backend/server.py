@@ -377,15 +377,21 @@ async def verify_vote(vote_id: str):
     if not vote:
         raise HTTPException(status_code=404, detail="Vote not found")
     
+    # Parse datetime fields from MongoDB
+    vote = parse_datetime_from_mongo(vote)
+    
     # Find the block containing this vote
     block = await db.blocks.find_one({"data.vote_id": vote_id})
     if not block:
         raise HTTPException(status_code=404, detail="Vote block not found")
     
+    # Parse datetime fields from MongoDB for block
+    block = parse_datetime_from_mongo(block)
+    
     # Verify block hash
     calculated_hash = calculate_hash({
         "index": block["index"],
-        "timestamp": block["timestamp"],
+        "timestamp": block["timestamp"] if isinstance(block["timestamp"], str) else block["timestamp"].isoformat(),
         "data": block["data"],
         "previous_hash": block["previous_hash"],
         "nonce": block["nonce"]
