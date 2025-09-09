@@ -1,6 +1,35 @@
 @import 'tailwindcss/base';
 @import 'tailwindcss/components';
 @import 'tailwindcss/utilities';
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  /* Monochromatic Theme Colors */
+  --mono-black: #0a0a0a;
+  --mono-gray-900: #1a1a1a;
+  --mono-gray-800: #2a2a2a;
+  --mono-gray-700: #3a3a3a;
+  --mono-gray-600: #4a4a4a;
+  --mono-gray-500: #6a6a6a;
+  --mono-gray-400: #8a8a8a;
+  --mono-gray-300: #aaaaaa;
+  --mono-gray-200: #cccccc;
+  --mono-gray-100: #e5e5e5;
+  --mono-white: #ffffff;
+  
+  /* Theme Variables */
+  --mono-bg: var(--mono-gray-900);
+  --mono-card: rgba(42, 42, 42, 0.8);
+  --mono-input: var(--mono-gray-800);
+  --mono-border: var(--mono-gray-700);
+  --mono-text: var(--mono-white);
+  --mono-text-secondary: var(--mono-gray-300);
+  --mono-accent: var(--mono-white);
+  --mono-accent-hover: var(--mono-gray-200);
+  --mono-success: #22c55e;
+  --mono-warning: #eab308;
+  --mono-error: #ef4444;
+}
 
 .App {
   text-align: center;
@@ -8,11 +37,69 @@
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
     'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background-color: var(--mono-bg);
+  color: var(--mono-text);
+}
+
+/* Font Classes */
+.font-heading {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+/* Monochromatic Color Classes */
+.bg-mono-bg { background-color: var(--mono-bg); }
+.bg-mono-card { background-color: var(--mono-card); }
+.bg-mono-input { background-color: var(--mono-input); }
+.bg-mono-accent { background-color: var(--mono-accent); }
+.bg-mono-accent-hover { background-color: var(--mono-accent-hover); }
+.bg-mono-success { background-color: var(--mono-success); }
+.bg-mono-warning { background-color: var(--mono-warning); }
+.bg-mono-error { background-color: var(--mono-error); }
+
+.text-mono-text { color: var(--mono-text); }
+.text-mono-text-secondary { color: var(--mono-text-secondary); }
+.text-mono-bg { color: var(--mono-bg); }
+.text-mono-accent { color: var(--mono-accent); }
+.text-mono-accent-hover { color: var(--mono-accent-hover); }
+.text-mono-success { color: var(--mono-success); }
+.text-mono-warning { color: var(--mono-warning); }
+.text-mono-error { color: var(--mono-error); }
+
+.border-mono-border { border-color: var(--mono-border); }
+.border-mono-accent { border-color: var(--mono-accent); }
+.border-mono-success { border-color: var(--mono-success); }
+.border-mono-warning { border-color: var(--mono-warning); }
+.border-mono-error { border-color: var(--mono-error); }
+
+.hover\:bg-mono-accent:hover { background-color: var(--mono-accent); }
+.hover\:bg-mono-accent-hover:hover { background-color: var(--mono-accent-hover); }
+.hover\:text-mono-accent:hover { color: var(--mono-accent); }
+.hover\:text-mono-accent-hover:hover { color: var(--mono-accent-hover); }
+.hover\:border-mono-accent:hover { border-color: var(--mono-accent); }
+
+.focus\:ring-mono-accent:focus { 
+  --tw-ring-color: var(--mono-accent);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1); 
+}
+
+/* Custom Shadows */
+.shadow-mono {
+  box-shadow: 
+    0 4px 6px -1px rgba(0, 0, 0, 0.3),
+    0 2px 4px -1px rgba(0, 0, 0, 0.2);
+}
+
+.shadow-mono-lg {
+  box-shadow: 
+    0 10px 15px -3px rgba(0, 0, 0, 0.4),
+    0 4px 6px -2px rgba(0, 0, 0, 0.3);
 }
 
 /* Custom scrollbar */
@@ -21,17 +108,17 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--mono-gray-800);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(59, 130, 246, 0.5);
+  background: var(--mono-gray-600);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(59, 130, 246, 0.7);
+  background: var(--mono-gray-500);
 }
 
 /* Animation classes */
@@ -65,13 +152,13 @@ body {
   }
 }
 
-/* Glow effects */
-.glow-blue {
-  box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+/* Glow effects for monochromatic theme */
+.glow-mono {
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
 }
 
-.glow-purple {
-  box-shadow: 0 0 20px rgba(147, 51, 234, 0.3);
+.glow-mono-accent {
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
 }
 
 /* Button hover effects */
@@ -90,7 +177,7 @@ body {
 
 .card-hover:hover {
   transform: translateY(-5px);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
 }
 
 /* Loading spinner */
@@ -107,9 +194,9 @@ body {
   }
 }
 
-/* Gradient text */
+/* Gradient text for monochromatic theme */
 .gradient-text {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, var(--mono-white) 0%, var(--mono-gray-300) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -125,24 +212,25 @@ body {
     opacity: 1;
   }
   50% {
-    opacity: .8;
+    opacity: .7;
   }
 }
 
-/* Custom radio button styles */
+/* Custom radio button styles for monochromatic theme */
 .radio-custom {
   appearance: none;
   width: 20px;
   height: 20px;
-  border: 2px solid rgba(255, 255, 255, 0.3);
+  border: 2px solid var(--mono-border);
   border-radius: 50%;
   position: relative;
   cursor: pointer;
+  transition: all 0.2s ease;
 }
 
 .radio-custom:checked {
-  border-color: #3b82f6;
-  background-color: #3b82f6;
+  border-color: var(--mono-accent);
+  background-color: var(--mono-accent);
 }
 
 .radio-custom:checked::after {
@@ -153,7 +241,7 @@ body {
   transform: translate(-50%, -50%);
   width: 8px;
   height: 8px;
-  background-color: white;
+  background-color: var(--mono-bg);
   border-radius: 50%;
 }
 
@@ -169,7 +257,7 @@ body {
   left: -20px;
   width: 15px;
   height: 2px;
-  background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.5), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
   transform: translateY(-50%);
 }
 
@@ -186,7 +274,7 @@ body {
   left: -50%;
   width: 200%;
   height: 200%;
-  background: linear-gradient(45deg, transparent, rgba(34, 197, 94, 0.1), transparent);
+  background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
   animation: shimmer 2s infinite;
 }
 
@@ -213,20 +301,52 @@ body {
   }
 }
 
-/* Status badges */
+/* Status badges with monochromatic styling */
 .status-active {
-  background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(22, 163, 74, 0.2));
+  background: rgba(34, 197, 94, 0.15);
   border: 1px solid rgba(34, 197, 94, 0.3);
+  color: #22c55e;
 }
 
 .status-upcoming {
-  background: linear-gradient(135deg, rgba(251, 191, 36, 0.2), rgba(245, 158, 11, 0.2));
-  border: 1px solid rgba(251, 191, 36, 0.3);
+  background: rgba(234, 179, 8, 0.15);
+  border: 1px solid rgba(234, 179, 8, 0.3);
+  color: #eab308;
 }
 
 .status-ended {
-  background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(220, 38, 38, 0.2));
+  background: rgba(239, 68, 68, 0.15);
   border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #ef4444;
+}
+
+/* Backdrop blur enhancements */
+.backdrop-blur-lg {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.backdrop-blur-sm {
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+/* Custom input focus styles */
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--mono-accent);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
+}
+
+/* Button focus styles */
+button:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
+}
+
+/* Smooth transitions for all interactive elements */
+button, input, select, textarea, .card-hover {
+  transition: all 0.2s ease;
 }
 
 /* Mobile responsiveness improvements */
@@ -243,22 +363,23 @@ body {
   .mobile-hidden {
     display: none;
   }
+  
+  .font-heading {
+    font-size: 1.5rem;
+  }
 }
 
 /* Focus states for accessibility */
 .focus-ring:focus {
-  outline: 2px solid rgba(59, 130, 246, 0.5);
+  outline: 2px solid rgba(255, 255, 255, 0.5);
   outline-offset: 2px;
 }
 
 /* High contrast mode support */
 @media (prefers-contrast: high) {
-  .bg-white\/10 {
-    background-color: rgba(255, 255, 255, 0.2);
-  }
-  
-  .border-white\/20 {
-    border-color: rgba(255, 255, 255, 0.4);
+  :root {
+    --mono-card: rgba(42, 42, 42, 0.95);
+    --mono-border: var(--mono-gray-600);
   }
 }
 
@@ -277,4 +398,45 @@ body {
   .card-hover:hover {
     transform: none;
   }
+  
+  button, input, select, textarea, .card-hover {
+    transition: none;
+  }
+}
+
+/* Enhanced monochromatic gradients */
+.bg-gradient-mono {
+  background: linear-gradient(135deg, var(--mono-gray-900) 0%, var(--mono-black) 100%);
+}
+
+.bg-gradient-mono-card {
+  background: linear-gradient(135deg, rgba(42, 42, 42, 0.8) 0%, rgba(26, 26, 26, 0.9) 100%);
+}
+
+/* Special effects for BLOCK VOTES branding */
+.brand-glow {
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.brand-border {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Enhanced modal backgrounds */
+.modal-backdrop {
+  background: rgba(10, 10, 10, 0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Custom selection colors */
+::selection {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: var(--mono-text);
+}
+
+::-moz-selection {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: var(--mono-text);
 }

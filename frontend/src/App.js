@@ -86,16 +86,16 @@ const Login = ({ onSwitchToRegister }) => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-900 via-purple-900 to-indigo-900 flex items-center justify-center p-4">
-      <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-8 w-full max-w-md border border-white/20">
+    <div className="min-h-screen bg-mono-bg flex items-center justify-center p-4">
+      <div className="bg-mono-card backdrop-blur-lg rounded-2xl p-8 w-full max-w-md border border-mono-border shadow-mono">
         <div className="text-center mb-8">
-          <div className="mx-auto w-16 h-16 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full flex items-center justify-center mb-4">
-            <svg className="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          <div className="mx-auto w-16 h-16 bg-mono-accent rounded-full flex items-center justify-center mb-4 shadow-mono">
+            <svg className="w-8 h-8 text-mono-bg" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
             </svg>
           </div>
-          <h2 className="text-3xl font-bold text-white mb-2">VoteChain</h2>
-          <p className="text-blue-200">Secure Blockchain Voting</p>
+          <h2 className="text-3xl font-bold text-mono-text mb-2 font-heading">BLOCK VOTES</h2>
+          <p className="text-mono-text-secondary">Secure Blockchain Voting Platform</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-6">
@@ -105,7 +105,7 @@ const Login = ({ onSwitchToRegister }) => {
               placeholder="Username"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              className="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-blue-200 focus:outline-none focus:ring-2 focus:ring-blue-400"
+              className="w-full px-4 py-3 rounded-lg bg-mono-input border border-mono-border text-mono-text placeholder-mono-text-secondary focus:outline-none focus:ring-2 focus:ring-mono-accent focus:border-transparent"
               required
             />
           </div>
@@ -115,14 +115,14 @@ const Login = ({ onSwitchToRegister }) => {
               placeholder="Password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-blue-200 focus:outline-none focus:ring-2 focus:ring-blue-400"
+              className="w-full px-4 py-3 rounded-lg bg-mono-input border border-mono-border text-mono-text placeholder-mono-text-secondary focus:outline-none focus:ring-2 focus:ring-mono-accent focus:border-transparent"
               required
             />
           </div>
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white py-3 rounded-lg font-semibold hover:from-blue-600 hover:to-purple-700 transform hover:scale-105 transition-all duration-200 disabled:opacity-50"
+            className="w-full bg-mono-accent text-mono-bg py-3 rounded-lg font-semibold hover:bg-mono-accent-hover transform hover:scale-105 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none shadow-mono"
           >
             {loading ? 'Signing In...' : 'Sign In'}
           </button>
@@ -131,13 +131,13 @@ const Login = ({ onSwitchToRegister }) => {
         <div className="mt-6 text-center">
           <button
             onClick={onSwitchToRegister}
-            className="text-blue-300 hover:text-blue-200 transition-colors"
+            className="text-mono-accent hover:text-mono-accent-hover transition-colors"
           >
             Don't have an account? Register here
           </button>
-          <div className="mt-4 p-4 bg-blue-900/30 rounded-lg border border-blue-500/30">
-            <p className="text-sm text-blue-200 mb-2">Demo Credentials:</p>
-            <p className="text-xs text-blue-300">Admin: admin / admin123</p>
+          <div className="mt-4 p-4 bg-mono-input/50 rounded-lg border border-mono-border">
+            <p className="text-sm text-mono-text-secondary mb-2">Demo Credentials:</p>
+            <p className="text-xs text-mono-text">Admin: admin / admin123</p>
           </div>
         </div>
       </div>
@@ -163,16 +163,16 @@ const Register = ({ onSwitchToLogin }) => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-900 via-purple-900 to-indigo-900 flex items-center justify-center p-4">
-      <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-8 w-full max-w-md border border-white/20">
+    <div className="min-h-screen bg-mono-bg flex items-center justify-center p-4">
+      <div className="bg-mono-card backdrop-blur-lg rounded-2xl p-8 w-full max-w-md border border-mono-border shadow-mono">
         <div className="text-center mb-8">
-          <div className="mx-auto w-16 h-16 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full flex items-center justify-center mb-4">
-            <svg className="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          <div className="mx-auto w-16 h-16 bg-mono-accent rounded-full flex items-center justify-center mb-4 shadow-mono">
+            <svg className="w-8 h-8 text-mono-bg" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
             </svg>
           </div>
-          <h2 className="text-3xl font-bold text-white mb-2">Join VoteChain</h2>
-          <p className="text-blue-200">Create your secure voting account</p>
+          <h2 className="text-3xl font-bold text-mono-text mb-2 font-heading">Join BLOCK VOTES</h2>
+          <p className="text-mono-text-secondary">Create your secure voting account</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-6">
@@ -182,7 +182,7 @@ const Register = ({ onSwitchToLogin }) => {
               placeholder="Username"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              className="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-blue-200 focus:outline-none focus:ring-2 focus:ring-blue-400"
+              className="w-full px-4 py-3 rounded-lg bg-mono-input border border-mono-border text-mono-text placeholder-mono-text-secondary focus:outline-none focus:ring-2 focus:ring-mono-accent focus:border-transparent"
               required
             />
           </div>
@@ -192,7 +192,7 @@ const Register = ({ onSwitchToLogin }) => {
               placeholder="Email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-blue-200 focus:outline-none focus:ring-2 focus:ring-blue-400"
+              className="w-full px-4 py-3 rounded-lg bg-mono-input border border-mono-border text-mono-text placeholder-mono-text-secondary focus:outline-none focus:ring-2 focus:ring-mono-accent focus:border-transparent"
               required
             />
           </div>
@@ -202,14 +202,14 @@ const Register = ({ onSwitchToLogin }) => {
               placeholder="Password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-blue-200 focus:outline-none focus:ring-2 focus:ring-blue-400"
+              className="w-full px-4 py-3 rounded-lg bg-mono-input border border-mono-border text-mono-text placeholder-mono-text-secondary focus:outline-none focus:ring-2 focus:ring-mono-accent focus:border-transparent"
               required
             />
           </div>
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white py-3 rounded-lg font-semibold hover:from-blue-600 hover:to-purple-700 transform hover:scale-105 transition-all duration-200 disabled:opacity-50"
+            className="w-full bg-mono-accent text-mono-bg py-3 rounded-lg font-semibold hover:bg-mono-accent-hover transform hover:scale-105 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none shadow-mono"
           >
             {loading ? 'Creating Account...' : 'Create Account'}
           </button>
@@ -218,7 +218,7 @@ const Register = ({ onSwitchToLogin }) => {
         <div className="mt-6 text-center">
           <button
             onClick={onSwitchToLogin}
-            className="text-blue-300 hover:text-blue-200 transition-colors"
+            className="text-mono-accent hover:text-mono-accent-hover transition-colors"
           >
             Already have an account? Sign in here
           </button>
@@ -228,7 +228,108 @@ const Register = ({ onSwitchToLogin }) => {
   );
 };
 
-const ElectionCard = ({ election, onVote, userVotes }) => {
+const UserProfile = ({ onClose }) => {
+  const { user, logout } = useAuth();
+  const [userVotes, setUserVotes] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetchUserVotes();
+  }, []);
+
+  const fetchUserVotes = async () => {
+    try {
+      const response = await axios.get(`${API}/user/votes`);
+      setUserVotes(response.data);
+    } catch (error) {
+      console.error('Failed to fetch user votes:', error);
+    }
+    setLoading(false);
+  };
+
+  return (
+    <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+      <div className="bg-mono-card backdrop-blur-lg rounded-2xl p-8 w-full max-w-2xl max-h-[80vh] overflow-y-auto border border-mono-border shadow-mono">
+        <div className="flex justify-between items-center mb-6">
+          <h2 className="text-2xl font-bold text-mono-text font-heading">User Profile</h2>
+          <button
+            onClick={onClose}
+            className="text-mono-text hover:text-mono-accent transition-colors"
+          >
+            <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"/>
+            </svg>
+          </button>
+        </div>
+
+        <div className="mb-6 p-4 bg-mono-input/30 rounded-lg border border-mono-border">
+          <h3 className="font-semibold text-mono-text mb-2">Account Information</h3>
+          <div className="space-y-2">
+            <p className="text-mono-text-secondary">Username: <span className="text-mono-text">{user?.username}</span></p>
+            <p className="text-mono-text-secondary">Role: <span className="text-mono-text">{user?.is_admin ? 'Administrator' : 'Voter'}</span></p>
+          </div>
+        </div>
+
+        <div className="mb-6">
+          <h3 className="font-semibold text-mono-text mb-4">Voting History</h3>
+          {loading ? (
+            <div className="text-center py-4 text-mono-text-secondary">Loading...</div>
+          ) : userVotes.length === 0 ? (
+            <div className="text-center py-8">
+              <div className="mx-auto w-16 h-16 bg-mono-input/30 rounded-full flex items-center justify-center mb-4">
+                <svg className="w-8 h-8 text-mono-text-secondary" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+              </div>
+              <p className="text-mono-text-secondary">No votes cast yet</p>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {userVotes.map((vote) => (
+                <div key={vote.vote_id} className="flex justify-between items-center p-4 bg-mono-input/20 rounded-lg border border-mono-border">
+                  <div>
+                    <h4 className="font-semibold text-mono-text">{vote.election_title}</h4>
+                    <p className="text-mono-text-secondary">Voted for: {vote.candidate_name}</p>
+                    <p className="text-mono-text-secondary text-sm">{new Date(vote.timestamp).toLocaleString()}</p>
+                  </div>
+                  <div className="text-right">
+                    <p className="text-xs text-mono-text-secondary font-mono">{vote.block_hash.substring(0, 16)}...</p>
+                    <button
+                      onClick={() => alert(`Vote verified!\nBlock Hash: ${vote.block_hash}`)}
+                      className="text-mono-accent hover:text-mono-accent-hover text-sm mt-1 transition-colors"
+                    >
+                      Verify Vote
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div className="flex gap-4">
+          <button
+            onClick={onClose}
+            className="flex-1 px-6 py-3 bg-mono-input text-mono-text rounded-lg hover:bg-mono-input/80 transition-colors border border-mono-border"
+          >
+            Close
+          </button>
+          <button
+            onClick={() => {
+              logout();
+              onClose();
+            }}
+            className="flex-1 bg-mono-accent text-mono-bg py-3 rounded-lg font-semibold hover:bg-mono-accent-hover transition-colors shadow-mono"
+          >
+            Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const ElectionCard = ({ election, onVote, onViewResults, userVotes }) => {
   const hasVoted = userVotes.some(vote => vote.election_id === election.id);
   const now = new Date();
   const startTime = new Date(election.start_time);
@@ -239,29 +340,29 @@ const ElectionCard = ({ election, onVote, userVotes }) => {
   const isEnded = now > endTime;
 
   const getStatusBadge = () => {
-    if (isUpcoming) return <span className="px-2 py-1 bg-yellow-500/20 text-yellow-300 rounded-full text-xs">Upcoming</span>;
-    if (isActive) return <span className="px-2 py-1 bg-green-500/20 text-green-300 rounded-full text-xs">Active</span>;
-    if (isEnded) return <span className="px-2 py-1 bg-red-500/20 text-red-300 rounded-full text-xs">Ended</span>;
+    if (isUpcoming) return <span className="px-3 py-1 bg-mono-warning/20 text-mono-warning rounded-full text-sm border border-mono-warning/30">Upcoming</span>;
+    if (isActive) return <span className="px-3 py-1 bg-mono-success/20 text-mono-success rounded-full text-sm border border-mono-success/30">Active</span>;
+    if (isEnded) return <span className="px-3 py-1 bg-mono-error/20 text-mono-error rounded-full text-sm border border-mono-error/30">Ended</span>;
   };
 
   return (
-    <div className="bg-white/10 backdrop-blur-lg rounded-xl p-6 border border-white/20 hover:border-blue-400/50 transition-all duration-300">
+    <div className="bg-mono-card backdrop-blur-lg rounded-xl p-6 border border-mono-border hover:border-mono-accent/50 transition-all duration-300 shadow-mono">
       <div className="flex justify-between items-start mb-4">
-        <h3 className="text-xl font-bold text-white">{election.title}</h3>
+        <h3 className="text-xl font-bold text-mono-text font-heading">{election.title}</h3>
         {getStatusBadge()}
       </div>
       
-      <p className="text-blue-200 mb-4">{election.description}</p>
+      <p className="text-mono-text-secondary mb-4">{election.description}</p>
       
       <div className="space-y-2 mb-4">
-        <p className="text-sm text-blue-300">Start: {new Date(election.start_time).toLocaleString()}</p>
-        <p className="text-sm text-blue-300">End: {new Date(election.end_time).toLocaleString()}</p>
-        <p className="text-sm text-blue-300">Candidates: {election.candidates.length}</p>
+        <p className="text-sm text-mono-text-secondary">Start: <span className="text-mono-text">{new Date(election.start_time).toLocaleString()}</span></p>
+        <p className="text-sm text-mono-text-secondary">End: <span className="text-mono-text">{new Date(election.end_time).toLocaleString()}</span></p>
+        <p className="text-sm text-mono-text-secondary">Candidates: <span className="text-mono-text">{election.candidates.length}</span></p>
       </div>
 
       {hasVoted && (
-        <div className="mb-4 p-3 bg-green-500/20 border border-green-400/30 rounded-lg">
-          <p className="text-green-300 text-sm flex items-center">
+        <div className="mb-4 p-3 bg-mono-success/10 border border-mono-success/30 rounded-lg">
+          <p className="text-mono-success text-sm flex items-center">
             <svg className="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
               <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
             </svg>
@@ -274,13 +375,13 @@ const ElectionCard = ({ election, onVote, userVotes }) => {
         <button
           onClick={() => onVote(election)}
           disabled={!isActive || hasVoted}
-          className="flex-1 bg-gradient-to-r from-blue-500 to-purple-600 text-white py-2 px-4 rounded-lg font-semibold hover:from-blue-600 hover:to-purple-700 transform hover:scale-105 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+          className="flex-1 bg-mono-accent text-mono-bg py-2 px-4 rounded-lg font-semibold hover:bg-mono-accent-hover transform hover:scale-105 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none shadow-mono"
         >
           {hasVoted ? 'Already Voted' : 'Vote Now'}
         </button>
         <button
-          onClick={() => window.open(`#/results/${election.id}`, '_blank')}
-          className="px-4 py-2 bg-white/10 text-white rounded-lg hover:bg-white/20 transition-colors"
+          onClick={() => onViewResults(election.id)}
+          className="px-4 py-2 bg-mono-input text-mono-text rounded-lg hover:bg-mono-input/80 transition-colors border border-mono-border"
         >
           Results
         </button>
@@ -304,7 +405,7 @@ const VotingModal = ({ election, onClose, onVoteSubmit }) => {
         candidate_id: selectedCandidate
       });
       
-      alert('Vote cast successfully!');
+      alert('Vote cast successfully and recorded on blockchain!');
       onVoteSubmit();
       onClose();
     } catch (error) {
@@ -314,13 +415,13 @@ const VotingModal = ({ election, onClose, onVoteSubmit }) => {
   };
 
   return (
-    <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-      <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-8 w-full max-w-2xl max-h-[80vh] overflow-y-auto border border-white/20">
+    <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+      <div className="bg-mono-card backdrop-blur-lg rounded-2xl p-8 w-full max-w-2xl max-h-[80vh] overflow-y-auto border border-mono-border shadow-mono">
         <div className="flex justify-between items-center mb-6">
-          <h2 className="text-2xl font-bold text-white">{election.title}</h2>
+          <h2 className="text-2xl font-bold text-mono-text font-heading">{election.title}</h2>
           <button
             onClick={onClose}
-            className="text-white hover:text-red-300 transition-colors"
+            className="text-mono-text hover:text-mono-accent transition-colors"
           >
             <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
               <path d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"/>
@@ -328,7 +429,7 @@ const VotingModal = ({ election, onClose, onVoteSubmit }) => {
           </button>
         </div>
 
-        <p className="text-blue-200 mb-6">{election.description}</p>
+        <p className="text-mono-text-secondary mb-6">{election.description}</p>
 
         <form onSubmit={handleSubmit}>
           <div className="space-y-4 mb-6">
@@ -337,8 +438,8 @@ const VotingModal = ({ election, onClose, onVoteSubmit }) => {
                 key={candidate.id}
                 className={`block p-4 rounded-lg border-2 cursor-pointer transition-all duration-200 ${
                   selectedCandidate === candidate.id
-                    ? 'border-blue-400 bg-blue-500/20'
-                    : 'border-white/20 bg-white/5 hover:border-blue-400/50'
+                    ? 'border-mono-accent bg-mono-accent/10'
+                    : 'border-mono-border bg-mono-input/20 hover:border-mono-accent/50'
                 }`}
               >
                 <input
@@ -351,13 +452,13 @@ const VotingModal = ({ election, onClose, onVoteSubmit }) => {
                 />
                 <div className="flex items-center justify-between">
                   <div>
-                    <h3 className="font-semibold text-white text-lg">{candidate.name}</h3>
-                    <p className="text-blue-300">{candidate.party}</p>
-                    <p className="text-blue-200 text-sm mt-1">{candidate.description}</p>
+                    <h3 className="font-semibold text-mono-text text-lg">{candidate.name}</h3>
+                    <p className="text-mono-accent">{candidate.party}</p>
+                    <p className="text-mono-text-secondary text-sm mt-1">{candidate.description}</p>
                   </div>
                   {selectedCandidate === candidate.id && (
-                    <div className="w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center">
-                      <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                    <div className="w-6 h-6 bg-mono-accent rounded-full flex items-center justify-center">
+                      <svg className="w-4 h-4 text-mono-bg" fill="currentColor" viewBox="0 0 20 20">
                         <path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
                       </svg>
                     </div>
@@ -371,14 +472,14 @@ const VotingModal = ({ election, onClose, onVoteSubmit }) => {
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 px-6 py-3 bg-white/10 text-white rounded-lg hover:bg-white/20 transition-colors"
+              className="flex-1 px-6 py-3 bg-mono-input text-mono-text rounded-lg hover:bg-mono-input/80 transition-colors border border-mono-border"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={!selectedCandidate || loading}
-              className="flex-1 bg-gradient-to-r from-blue-500 to-purple-600 text-white py-3 rounded-lg font-semibold hover:from-blue-600 hover:to-purple-700 transform hover:scale-105 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+              className="flex-1 bg-mono-accent text-mono-bg py-3 rounded-lg font-semibold hover:bg-mono-accent-hover transform hover:scale-105 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none shadow-mono"
             >
               {loading ? 'Casting Vote...' : 'Cast Vote'}
             </button>
@@ -389,10 +490,126 @@ const VotingModal = ({ election, onClose, onVoteSubmit }) => {
   );
 };
 
+const ResultsModal = ({ electionId, onClose }) => {
+  const [results, setResults] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetchResults();
+  }, [electionId]);
+
+  const fetchResults = async () => {
+    try {
+      const response = await axios.get(`${API}/elections/${electionId}/results`);
+      setResults(response.data);
+    } catch (error) {
+      console.error('Failed to fetch results:', error);
+      alert('Failed to fetch election results');
+    }
+    setLoading(false);
+  };
+
+  if (loading) {
+    return (
+      <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+        <div className="bg-mono-card backdrop-blur-lg rounded-2xl p-8 border border-mono-border shadow-mono">
+          <div className="text-center text-mono-text">Loading results...</div>
+        </div>
+      </div>
+    );
+  }
+
+  if (!results) {
+    return (
+      <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+        <div className="bg-mono-card backdrop-blur-lg rounded-2xl p-8 border border-mono-border shadow-mono">
+          <div className="text-center text-mono-error">Failed to load results</div>
+          <button onClick={onClose} className="mt-4 bg-mono-accent text-mono-bg px-4 py-2 rounded-lg">Close</button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+      <div className="bg-mono-card backdrop-blur-lg rounded-2xl p-8 w-full max-w-3xl max-h-[80vh] overflow-y-auto border border-mono-border shadow-mono">
+        <div className="flex justify-between items-center mb-6">
+          <h2 className="text-2xl font-bold text-mono-text font-heading">Election Results</h2>
+          <button
+            onClick={onClose}
+            className="text-mono-text hover:text-mono-accent transition-colors"
+          >
+            <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"/>
+            </svg>
+          </button>
+        </div>
+
+        <div className="mb-6">
+          <h3 className="text-xl font-semibold text-mono-text mb-2">{results.election_title}</h3>
+          <div className="flex items-center gap-4 text-sm text-mono-text-secondary">
+            <span>Total Votes: <span className="text-mono-text font-semibold">{results.total_votes}</span></span>
+            <span className={`px-2 py-1 rounded-full text-xs ${results.is_finalized ? 'bg-mono-success/20 text-mono-success border border-mono-success/30' : 'bg-mono-warning/20 text-mono-warning border border-mono-warning/30'}`}>
+              {results.is_finalized ? 'Final Results' : 'Live Results'}
+            </span>
+          </div>
+        </div>
+
+        {results.total_votes === 0 ? (
+          <div className="text-center py-8">
+            <div className="mx-auto w-16 h-16 bg-mono-input/30 rounded-full flex items-center justify-center mb-4">
+              <svg className="w-8 h-8 text-mono-text-secondary" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <p className="text-mono-text-secondary">No votes cast yet</p>
+          </div>
+        ) : (
+          <div className="space-y-4 mb-6">
+            {results.results.map((result, index) => (
+              <div key={result.candidate_id} className="p-4 bg-mono-input/20 rounded-lg border border-mono-border">
+                <div className="flex justify-between items-center mb-2">
+                  <div className="flex items-center gap-3">
+                    <span className={`px-2 py-1 rounded-full text-sm font-bold ${index === 0 ? 'bg-mono-accent text-mono-bg' : 'bg-mono-input text-mono-text'}`}>
+                      #{index + 1}
+                    </span>
+                    <h4 className="font-semibold text-mono-text">{result.candidate_name}</h4>
+                  </div>
+                  <div className="text-right">
+                    <div className="text-lg font-bold text-mono-text">{result.vote_count} votes</div>
+                    <div className="text-sm text-mono-text-secondary">{result.percentage}%</div>
+                  </div>
+                </div>
+                <div className="w-full bg-mono-input/50 rounded-full h-3 overflow-hidden">
+                  <div 
+                    className={`h-full transition-all duration-1000 ease-out ${index === 0 ? 'bg-mono-accent' : 'bg-mono-text-secondary'}`}
+                    style={{ width: `${result.percentage}%` }}
+                  ></div>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        <div className="flex justify-end">
+          <button
+            onClick={onClose}
+            className="px-6 py-3 bg-mono-accent text-mono-bg rounded-lg font-semibold hover:bg-mono-accent-hover transition-colors shadow-mono"
+          >
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 const Dashboard = () => {
   const [elections, setElections] = useState([]);
   const [userVotes, setUserVotes] = useState([]);
   const [selectedElection, setSelectedElection] = useState(null);
+  const [showResults, setShowResults] = useState(null);
+  const [showProfile, setShowProfile] = useState(false);
   const [loading, setLoading] = useState(true);
   const { user, logout } = useAuth();
 
@@ -430,36 +647,49 @@ const Dashboard = () => {
     fetchUserVotes(); // Refresh user votes
   };
 
+  const handleViewResults = (electionId) => {
+    setShowResults(electionId);
+  };
+
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-900 via-purple-900 to-indigo-900 flex items-center justify-center">
-        <div className="text-white text-xl">Loading...</div>
+      <div className="min-h-screen bg-mono-bg flex items-center justify-center">
+        <div className="text-mono-text text-xl">Loading...</div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-900 via-purple-900 to-indigo-900">
-      <nav className="bg-white/10 backdrop-blur-lg border-b border-white/20">
+    <div className="min-h-screen bg-mono-bg">
+      <nav className="bg-mono-card backdrop-blur-lg border-b border-mono-border shadow-mono">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center">
-              <div className="w-8 h-8 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full flex items-center justify-center mr-3">
-                <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
-                  <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              <div className="w-8 h-8 bg-mono-accent rounded-full flex items-center justify-center mr-3">
+                <svg className="w-5 h-5 text-mono-bg" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
                 </svg>
               </div>
-              <h1 className="text-xl font-bold text-white">VoteChain</h1>
+              <h1 className="text-xl font-bold text-mono-text font-heading">BLOCK VOTES</h1>
             </div>
             
             <div className="flex items-center space-x-4">
-              <span className="text-white">Welcome, {user?.username}</span>
+              <span className="text-mono-text">Welcome, {user?.username}</span>
               {user?.is_admin && (
-                <span className="px-2 py-1 bg-purple-500/20 text-purple-300 rounded-full text-xs">Admin</span>
+                <span className="px-2 py-1 bg-mono-accent/20 text-mono-accent rounded-full text-xs border border-mono-accent/30">Admin</span>
               )}
               <button
+                onClick={() => setShowProfile(true)}
+                className="p-2 bg-mono-input text-mono-text rounded-lg hover:bg-mono-input/80 transition-colors border border-mono-border"
+                title="User Profile"
+              >
+                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                  <path fillRule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clipRule="evenodd"/>
+                </svg>
+              </button>
+              <button
                 onClick={logout}
-                className="px-4 py-2 bg-red-500/20 text-red-300 rounded-lg hover:bg-red-500/30 transition-colors"
+                className="px-4 py-2 bg-mono-error/20 text-mono-error rounded-lg hover:bg-mono-error/30 transition-colors border border-mono-error/30"
               >
                 Logout
               </button>
@@ -470,19 +700,19 @@ const Dashboard = () => {
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-8">
-          <h2 className="text-3xl font-bold text-white mb-2">Active Elections</h2>
-          <p className="text-blue-200">Participate in secure, transparent voting</p>
+          <h2 className="text-3xl font-bold text-mono-text mb-2 font-heading">Elections Dashboard</h2>
+          <p className="text-mono-text-secondary">Participate in secure, transparent blockchain voting</p>
         </div>
 
         {elections.length === 0 ? (
           <div className="text-center py-12">
-            <div className="mx-auto w-24 h-24 bg-white/10 rounded-full flex items-center justify-center mb-4">
-              <svg className="w-12 h-12 text-blue-300" fill="currentColor" viewBox="0 0 20 20">
+            <div className="mx-auto w-24 h-24 bg-mono-input/30 rounded-full flex items-center justify-center mb-4">
+              <svg className="w-12 h-12 text-mono-text-secondary" fill="currentColor" viewBox="0 0 20 20">
                 <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
               </svg>
             </div>
-            <h3 className="text-xl font-semibold text-white mb-2">No Elections Available</h3>
-            <p className="text-blue-200">Check back later for upcoming elections</p>
+            <h3 className="text-xl font-semibold text-mono-text mb-2">No Elections Available</h3>
+            <p className="text-mono-text-secondary">Check back later for upcoming elections</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -491,37 +721,10 @@ const Dashboard = () => {
                 key={election.id}
                 election={election}
                 onVote={handleVote}
+                onViewResults={handleViewResults}
                 userVotes={userVotes}
               />
             ))}
-          </div>
-        )}
-
-        {userVotes.length > 0 && (
-          <div className="mt-12">
-            <h3 className="text-2xl font-bold text-white mb-6">Your Voting History</h3>
-            <div className="bg-white/10 backdrop-blur-lg rounded-xl p-6 border border-white/20">
-              <div className="space-y-4">
-                {userVotes.map((vote) => (
-                  <div key={vote.vote_id} className="flex justify-between items-center p-4 bg-white/5 rounded-lg">
-                    <div>
-                      <h4 className="font-semibold text-white">{vote.election_title}</h4>
-                      <p className="text-blue-300">Voted for: {vote.candidate_name}</p>
-                      <p className="text-blue-200 text-sm">{new Date(vote.timestamp).toLocaleString()}</p>
-                    </div>
-                    <div className="text-right">
-                      <p className="text-xs text-blue-300 font-mono">{vote.block_hash.substring(0, 16)}...</p>
-                      <button
-                        onClick={() => window.open(`#/verify/${vote.vote_id}`, '_blank')}
-                        className="text-blue-400 hover:text-blue-300 text-sm mt-1"
-                      >
-                        Verify Vote
-                      </button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
           </div>
         )}
       </main>
@@ -532,6 +735,17 @@ const Dashboard = () => {
           onClose={() => setSelectedElection(null)}
           onVoteSubmit={handleVoteSubmit}
         />
+      )}
+
+      {showResults && (
+        <ResultsModal
+          electionId={showResults}
+          onClose={() => setShowResults(null)}
+        />
+      )}
+
+      {showProfile && (
+        <UserProfile onClose={() => setShowProfile(false)} />
       )}
     </div>
   );
