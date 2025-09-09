@@ -111,6 +111,8 @@ class Party(BaseModel):
     logo_data: Optional[str] = None  # Base64 encoded logo
     description: Optional[str] = None
     founded_year: Optional[int] = None
+    category: str = "national"  # regional, national, international
+    region: Optional[str] = None  # state/region for regional parties
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 class PartyCreate(BaseModel):
@@ -118,6 +120,22 @@ class PartyCreate(BaseModel):
     symbol: str
     description: Optional[str] = None
     founded_year: Optional[int] = None
+    category: str = "national"
+    region: Optional[str] = None
+
+class Region(BaseModel):
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    name: str
+    state: str
+    type: str = "constituency"  # constituency, state, district
+    description: Optional[str] = None
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+class RegionCreate(BaseModel):
+    name: str
+    state: str
+    type: str = "constituency"
+    description: Optional[str] = None
 
 class Candidate(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
