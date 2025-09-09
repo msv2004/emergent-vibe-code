@@ -35,9 +35,15 @@ const AuthProvider = ({ children }) => {
     }
   };
 
-  const register = async (username, email, password) => {
+  const register = async (username, email, password, aadharNumber, phoneNumber) => {
     try {
-      const response = await axios.post(`${API}/register`, { username, email, password });
+      const response = await axios.post(`${API}/register`, { 
+        username, 
+        email, 
+        password,
+        aadhar_number: aadharNumber,
+        phone_number: phoneNumber
+      });
       const { access_token, user: userData } = response.data;
       
       setToken(access_token);
@@ -149,13 +155,54 @@ const Register = ({ onSwitchToLogin }) => {
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [aadharNumber, setAadharNumber] = useState('');
+  const [phoneNumber, setPhoneNumber] = useState('');
   const [loading, setLoading] = useState(false);
+  const [aadharVerified, setAadharVerified] = useState(false);
+  const [otp, setOtp] = useState('');
+  const [demoOtp, setDemoOtp] = useState('');
   const { register } = useAuth();
+
+  const handleAadharVerify = async () => {
+    if (!aadharNumber || !phoneNumber) {
+      alert('Please enter Aadhar number and phone number');
+      return;
+    }
+
+    try {
+      const response = await axios.post(`${API}/aadhar/verify`, {
+        aadhar_number: aadharNumber,
+        phone_number: phoneNumber
+      });
+      setDemoOtp(response.data.demo_otp);
+      alert(`OTP sent! Demo OTP: ${response.data.demo_otp}`);
+    } catch (error) {
+      alert('Failed to send OTP: ' + (error.response?.data?.detail || error.message));
+    }
+  };
+
+  const handleOtpVerify = async () => {
+    if (!otp) {
+      alert('Please enter OTP');
+      return;
+    }
+
+    try {
+      await axios.post(`${API}/aadhar/verify-otp`, {
+        aadhar_number: aadharNumber,
+        otp: otp
+      });
+      setAadharVerified(true);
+      alert('Aadhar verified successfully!');
+    } catch (error) {
+      alert('OTP verification failed: ' + (error.response?.data?.detail || error.message));
+    }
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
-    const success = await register(username, email, password);
+    const success = await register(username, email, password, aadharNumber, phoneNumber);
     if (!success) {
       alert('Registration failed. Please try again.');
     }
@@ -206,6 +253,60 @@ const Register = ({ onSwitchToLogin }) => {
               required
             />
           </div>
+          
+          {/* Aadhar Verification Section */}
+          <div className="space-y-4 p-4 bg-mono-input/30 rounded-lg border border-mono-border">
+            <h3 className="text-sm font-semibold text-mono-text">🇮🇳 Aadhar Verification (Optional)</h3>
+            <div className="flex gap-2">
+              <input
+                type="text"
+                placeholder="Aadhar Number (12 digits)"
+                value={aadharNumber}
+                onChange={(e) => setAadharNumber(e.target.value)}
+                className="flex-1 px-3 py-2 rounded-lg bg-mono-input border border-mono-border text-mono-text placeholder-mono-text-secondary focus:outline-none focus:ring-2 focus:ring-mono-accent focus:border-transparent"
+                maxLength="12"
+              />
+            </div>
+            <div className="flex gap-2">
+              <input
+                type="tel"
+                placeholder="Phone Number"
+                value={phoneNumber}
+                onChange={(e) => setPhoneNumber(e.target.value)}
+                className="flex-1 px-3 py-2 rounded-lg bg-mono-input border border-mono-border text-mono-text placeholder-mono-text-secondary focus:outline-none focus:ring-2 focus:ring-mono-accent focus:border-transparent"
+              />
+              <button
+                type="button"
+                onClick={handleAadharVerify}
+                disabled={!aadharNumber || !phoneNumber}
+                className="px-3 py-2 bg-mono-accent text-mono-bg rounded-lg font-semibold hover:bg-mono-accent-hover transition-colors disabled:opacity-50 text-sm"
+              >
+                Send OTP
+              </button>
+            </div>
+            
+            {demoOtp && (
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  placeholder="Enter OTP"
+                  value={otp}
+                  onChange={(e) => setOtp(e.target.value)}
+                  className="flex-1 px-3 py-2 rounded-lg bg-mono-input border border-mono-border text-mono-text placeholder-mono-text-secondary focus:outline-none focus:ring-2 focus:ring-mono-accent focus:border-transparent"
+                  maxLength="6"
+                />
+                <button
+                  type="button"
+                  onClick={handleOtpVerify}
+                  disabled={!otp || aadharVerified}
+                  className="px-3 py-2 bg-mono-success text-mono-bg rounded-lg font-semibold hover:bg-mono-success/80 transition-colors disabled:opacity-50 text-sm"
+                >
+                  {aadharVerified ? '✓ Verified' : 'Verify'}
+                </button>
+              </div>
+            )}
+          </div>
+
           <button
             type="submit"
             disabled={loading}
@@ -222,6 +323,484 @@ const Register = ({ onSwitchToLogin }) => {
           >
             Already have an account? Sign in here
           </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const AdminPanel = ({ onClose }) => {
+  const [activeTab, setActiveTab] = useState('stats');
+  const [stats, setStats] = useState(null);
+  const [parties, setParties] = useState([]);
+  const [users, setUsers] = useState([]);
+  const [elections, setElections] = useState([]);
+  const [loading, setLoading] = useState(false);
+
+  // Party management state
+  const [showPartyForm, setShowPartyForm] = useState(false);
+  const [partyForm, setPartyForm] = useState({ name: '', symbol: '', description: '', founded_year: '' });
+
+  // User management state
+  const [showUserForm, setShowUserForm] = useState(false);
+  const [userForm, setUserForm] = useState({ username: '', email: '', password: '', aadhar_number: '', phone_number: '' });
+
+  // Election management state
+  const [showElectionForm, setShowElectionForm] = useState(false);
+  const [electionForm, setElectionForm] = useState({
+    title: '',
+    description: '',
+    start_time: '',
+    end_time: '',
+    constituency: '',
+    election_type: 'general',
+    candidates: []
+  });
+
+  useEffect(() => {
+    if (activeTab === 'stats') fetchStats();
+    if (activeTab === 'parties') fetchParties();
+    if (activeTab === 'users') fetchUsers();
+    if (activeTab === 'elections') fetchElections();
+  }, [activeTab]);
+
+  const fetchStats = async () => {
+    try {
+      const response = await axios.get(`${API}/admin/stats`);
+      setStats(response.data);
+    } catch (error) {
+      console.error('Failed to fetch stats:', error);
+    }
+  };
+
+  const fetchParties = async () => {
+    try {
+      const response = await axios.get(`${API}/admin/parties`);
+      setParties(response.data);
+    } catch (error) {
+      console.error('Failed to fetch parties:', error);
+    }
+  };
+
+  const fetchUsers = async () => {
+    try {
+      const response = await axios.get(`${API}/admin/users`);
+      setUsers(response.data);
+    } catch (error) {
+      console.error('Failed to fetch users:', error);
+    }
+  };
+
+  const fetchElections = async () => {
+    try {
+      const response = await axios.get(`${API}/elections`);
+      setElections(response.data);
+    } catch (error) {
+      console.error('Failed to fetch elections:', error);
+    }
+  };
+
+  const handlePartySubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    try {
+      await axios.post(`${API}/admin/parties`, {
+        ...partyForm,
+        founded_year: partyForm.founded_year ? parseInt(partyForm.founded_year) : null
+      });
+      setShowPartyForm(false);
+      setPartyForm({ name: '', symbol: '', description: '', founded_year: '' });
+      fetchParties();
+      alert('Party created successfully!');
+    } catch (error) {
+      alert('Failed to create party: ' + (error.response?.data?.detail || error.message));
+    }
+    setLoading(false);
+  };
+
+  const handleUserSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    try {
+      await axios.post(`${API}/admin/users`, userForm);
+      setShowUserForm(false);
+      setUserForm({ username: '', email: '', password: '', aadhar_number: '', phone_number: '' });
+      fetchUsers();
+      alert('User created successfully!');
+    } catch (error) {
+      alert('Failed to create user: ' + (error.response?.data?.detail || error.message));
+    }
+    setLoading(false);
+  };
+
+  const deleteParty = async (partyId) => {
+    if (window.confirm('Are you sure you want to delete this party?')) {
+      try {
+        await axios.delete(`${API}/admin/parties/${partyId}`);
+        fetchParties();
+        alert('Party deleted successfully!');
+      } catch (error) {
+        alert('Failed to delete party: ' + (error.response?.data?.detail || error.message));
+      }
+    }
+  };
+
+  const deleteUser = async (userId) => {
+    if (window.confirm('Are you sure you want to delete this user?')) {
+      try {
+        await axios.delete(`${API}/admin/users/${userId}`);
+        fetchUsers();
+        alert('User deleted successfully!');
+      } catch (error) {
+        alert('Failed to delete user: ' + (error.response?.data?.detail || error.message));
+      }
+    }
+  };
+
+  const toggleAdmin = async (userId) => {
+    try {
+      await axios.put(`${API}/admin/users/${userId}/admin`);
+      fetchUsers();
+      alert('User role updated successfully!');
+    } catch (error) {
+      alert('Failed to update user role: ' + (error.response?.data?.detail || error.message));
+    }
+  };
+
+  const declareElection = async (electionId) => {
+    if (window.confirm('Are you sure you want to declare this election?')) {
+      try {
+        await axios.put(`${API}/admin/elections/${electionId}/declare`);
+        fetchElections();
+        alert('Election declared successfully!');
+      } catch (error) {
+        alert('Failed to declare election: ' + (error.response?.data?.detail || error.message));
+      }
+    }
+  };
+
+  const tabs = [
+    { id: 'stats', name: 'Dashboard', icon: '📊' },
+    { id: 'parties', name: 'Parties', icon: '🏛️' },
+    { id: 'users', name: 'Users', icon: '👥' },
+    { id: 'elections', name: 'Elections', icon: '🗳️' },
+  ];
+
+  return (
+    <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+      <div className="bg-mono-card backdrop-blur-lg rounded-2xl w-full max-w-6xl max-h-[90vh] overflow-hidden border border-mono-border shadow-mono">
+        <div className="flex justify-between items-center p-6 border-b border-mono-border">
+          <h2 className="text-2xl font-bold text-mono-text font-heading">Admin Panel</h2>
+          <button
+            onClick={onClose}
+            className="text-mono-text hover:text-mono-accent transition-colors"
+          >
+            <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"/>
+            </svg>
+          </button>
+        </div>
+
+        <div className="flex">
+          {/* Sidebar */}
+          <div className="w-64 bg-mono-input/30 border-r border-mono-border">
+            <nav className="p-4">
+              {tabs.map((tab) => (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`w-full text-left px-4 py-3 rounded-lg mb-2 transition-colors flex items-center gap-3 ${
+                    activeTab === tab.id
+                      ? 'bg-mono-accent text-mono-bg'
+                      : 'text-mono-text hover:bg-mono-input/50'
+                  }`}
+                >
+                  <span className="text-lg">{tab.icon}</span>
+                  {tab.name}
+                </button>
+              ))}
+            </nav>
+          </div>
+
+          {/* Content */}
+          <div className="flex-1 p-6 overflow-y-auto max-h-[calc(90vh-100px)]">
+            {activeTab === 'stats' && stats && (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div className="bg-mono-input/20 rounded-lg p-6 border border-mono-border">
+                  <h3 className="text-lg font-semibold text-mono-text mb-2">Total Users</h3>
+                  <p className="text-3xl font-bold text-mono-accent">{stats.total_users}</p>
+                </div>
+                <div className="bg-mono-input/20 rounded-lg p-6 border border-mono-border">
+                  <h3 className="text-lg font-semibold text-mono-text mb-2">Total Parties</h3>
+                  <p className="text-3xl font-bold text-mono-accent">{stats.total_parties}</p>
+                </div>
+                <div className="bg-mono-input/20 rounded-lg p-6 border border-mono-border">
+                  <h3 className="text-lg font-semibold text-mono-text mb-2">Total Elections</h3>
+                  <p className="text-3xl font-bold text-mono-accent">{stats.total_elections}</p>
+                </div>
+                <div className="bg-mono-input/20 rounded-lg p-6 border border-mono-border">
+                  <h3 className="text-lg font-semibold text-mono-text mb-2">Total Votes</h3>
+                  <p className="text-3xl font-bold text-mono-accent">{stats.total_votes}</p>
+                </div>
+              </div>
+            )}
+
+            {activeTab === 'parties' && (
+              <div>
+                <div className="flex justify-between items-center mb-6">
+                  <h3 className="text-xl font-semibold text-mono-text">Party Management</h3>
+                  <button
+                    onClick={() => setShowPartyForm(true)}
+                    className="bg-mono-accent text-mono-bg px-4 py-2 rounded-lg font-semibold hover:bg-mono-accent-hover transition-colors"
+                  >
+                    Add Party
+                  </button>
+                </div>
+
+                {showPartyForm && (
+                  <div className="mb-6 bg-mono-input/20 rounded-lg p-6 border border-mono-border">
+                    <h4 className="text-lg font-semibold text-mono-text mb-4">Create New Party</h4>
+                    <form onSubmit={handlePartySubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <input
+                        type="text"
+                        placeholder="Party Name"
+                        value={partyForm.name}
+                        onChange={(e) => setPartyForm({...partyForm, name: e.target.value})}
+                        className="px-4 py-2 rounded-lg bg-mono-input border border-mono-border text-mono-text placeholder-mono-text-secondary focus:outline-none focus:ring-2 focus:ring-mono-accent"
+                        required
+                      />
+                      <input
+                        type="text"
+                        placeholder="Symbol"
+                        value={partyForm.symbol}
+                        onChange={(e) => setPartyForm({...partyForm, symbol: e.target.value})}
+                        className="px-4 py-2 rounded-lg bg-mono-input border border-mono-border text-mono-text placeholder-mono-text-secondary focus:outline-none focus:ring-2 focus:ring-mono-accent"
+                        required
+                      />
+                      <input
+                        type="text"
+                        placeholder="Description"
+                        value={partyForm.description}
+                        onChange={(e) => setPartyForm({...partyForm, description: e.target.value})}
+                        className="px-4 py-2 rounded-lg bg-mono-input border border-mono-border text-mono-text placeholder-mono-text-secondary focus:outline-none focus:ring-2 focus:ring-mono-accent"
+                      />
+                      <input
+                        type="number"
+                        placeholder="Founded Year"
+                        value={partyForm.founded_year}
+                        onChange={(e) => setPartyForm({...partyForm, founded_year: e.target.value})}
+                        className="px-4 py-2 rounded-lg bg-mono-input border border-mono-border text-mono-text placeholder-mono-text-secondary focus:outline-none focus:ring-2 focus:ring-mono-accent"
+                      />
+                      <div className="flex gap-2">
+                        <button
+                          type="submit"
+                          disabled={loading}
+                          className="bg-mono-accent text-mono-bg px-4 py-2 rounded-lg font-semibold hover:bg-mono-accent-hover transition-colors disabled:opacity-50"
+                        >
+                          {loading ? 'Creating...' : 'Create Party'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setShowPartyForm(false)}
+                          className="bg-mono-input text-mono-text px-4 py-2 rounded-lg hover:bg-mono-input/80 transition-colors border border-mono-border"
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    </form>
+                  </div>
+                )}
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {parties.map((party) => (
+                    <div key={party.id} className="bg-mono-input/20 rounded-lg p-4 border border-mono-border">
+                      <div className="flex justify-between items-start mb-2">
+                        <h4 className="font-semibold text-mono-text">{party.name}</h4>
+                        <button
+                          onClick={() => deleteParty(party.id)}
+                          className="text-mono-error hover:text-mono-error/80 transition-colors"
+                        >
+                          <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path fillRule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clipRule="evenodd"/>
+                          </svg>
+                        </button>
+                      </div>
+                      <p className="text-mono-text-secondary text-sm mb-2">Symbol: {party.symbol}</p>
+                      <p className="text-mono-text-secondary text-sm">{party.description}</p>
+                      {party.founded_year && (
+                        <p className="text-mono-text-secondary text-xs mt-2">Founded: {party.founded_year}</p>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {activeTab === 'users' && (
+              <div>
+                <div className="flex justify-between items-center mb-6">
+                  <h3 className="text-xl font-semibold text-mono-text">User Management</h3>
+                  <button
+                    onClick={() => setShowUserForm(true)}
+                    className="bg-mono-accent text-mono-bg px-4 py-2 rounded-lg font-semibold hover:bg-mono-accent-hover transition-colors"
+                  >
+                    Add User
+                  </button>
+                </div>
+
+                {showUserForm && (
+                  <div className="mb-6 bg-mono-input/20 rounded-lg p-6 border border-mono-border">
+                    <h4 className="text-lg font-semibold text-mono-text mb-4">Create New User</h4>
+                    <form onSubmit={handleUserSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <input
+                        type="text"
+                        placeholder="Username"
+                        value={userForm.username}
+                        onChange={(e) => setUserForm({...userForm, username: e.target.value})}
+                        className="px-4 py-2 rounded-lg bg-mono-input border border-mono-border text-mono-text placeholder-mono-text-secondary focus:outline-none focus:ring-2 focus:ring-mono-accent"
+                        required
+                      />
+                      <input
+                        type="email"
+                        placeholder="Email"
+                        value={userForm.email}
+                        onChange={(e) => setUserForm({...userForm, email: e.target.value})}
+                        className="px-4 py-2 rounded-lg bg-mono-input border border-mono-border text-mono-text placeholder-mono-text-secondary focus:outline-none focus:ring-2 focus:ring-mono-accent"
+                        required
+                      />
+                      <input
+                        type="password"
+                        placeholder="Password"
+                        value={userForm.password}
+                        onChange={(e) => setUserForm({...userForm, password: e.target.value})}
+                        className="px-4 py-2 rounded-lg bg-mono-input border border-mono-border text-mono-text placeholder-mono-text-secondary focus:outline-none focus:ring-2 focus:ring-mono-accent"
+                        required
+                      />
+                      <input
+                        type="text"
+                        placeholder="Aadhar Number (optional)"
+                        value={userForm.aadhar_number}
+                        onChange={(e) => setUserForm({...userForm, aadhar_number: e.target.value})}
+                        className="px-4 py-2 rounded-lg bg-mono-input border border-mono-border text-mono-text placeholder-mono-text-secondary focus:outline-none focus:ring-2 focus:ring-mono-accent"
+                        maxLength="12"
+                      />
+                      <input
+                        type="tel"
+                        placeholder="Phone Number (optional)"
+                        value={userForm.phone_number}
+                        onChange={(e) => setUserForm({...userForm, phone_number: e.target.value})}
+                        className="px-4 py-2 rounded-lg bg-mono-input border border-mono-border text-mono-text placeholder-mono-text-secondary focus:outline-none focus:ring-2 focus:ring-mono-accent"
+                      />
+                      <div className="flex gap-2">
+                        <button
+                          type="submit"
+                          disabled={loading}
+                          className="bg-mono-accent text-mono-bg px-4 py-2 rounded-lg font-semibold hover:bg-mono-accent-hover transition-colors disabled:opacity-50"
+                        >
+                          {loading ? 'Creating...' : 'Create User'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setShowUserForm(false)}
+                          className="bg-mono-input text-mono-text px-4 py-2 rounded-lg hover:bg-mono-input/80 transition-colors border border-mono-border"
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    </form>
+                  </div>
+                )}
+
+                <div className="overflow-x-auto">
+                  <table className="w-full bg-mono-input/20 rounded-lg border border-mono-border">
+                    <thead>
+                      <tr className="border-b border-mono-border">
+                        <th className="text-left p-4 text-mono-text">Username</th>
+                        <th className="text-left p-4 text-mono-text">Email</th>
+                        <th className="text-left p-4 text-mono-text">Role</th>
+                        <th className="text-left p-4 text-mono-text">Verified</th>
+                        <th className="text-left p-4 text-mono-text">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {users.map((user) => (
+                        <tr key={user.id} className="border-b border-mono-border/50">
+                          <td className="p-4 text-mono-text">{user.username}</td>
+                          <td className="p-4 text-mono-text-secondary">{user.email}</td>
+                          <td className="p-4">
+                            <span className={`px-2 py-1 rounded-full text-xs ${user.is_admin ? 'bg-mono-accent/20 text-mono-accent' : 'bg-mono-input text-mono-text'}`}>
+                              {user.is_admin ? 'Admin' : 'User'}
+                            </span>
+                          </td>
+                          <td className="p-4">
+                            <span className={`px-2 py-1 rounded-full text-xs ${user.is_verified ? 'bg-mono-success/20 text-mono-success' : 'bg-mono-warning/20 text-mono-warning'}`}>
+                              {user.is_verified ? 'Verified' : 'Unverified'}
+                            </span>
+                          </td>
+                          <td className="p-4">
+                            <div className="flex gap-2">
+                              <button
+                                onClick={() => toggleAdmin(user.id)}
+                                className="text-mono-accent hover:text-mono-accent-hover transition-colors text-sm"
+                              >
+                                {user.is_admin ? 'Demote' : 'Promote'}
+                              </button>
+                              <button
+                                onClick={() => deleteUser(user.id)}
+                                className="text-mono-error hover:text-mono-error/80 transition-colors text-sm"
+                              >
+                                Delete
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+
+            {activeTab === 'elections' && (
+              <div>
+                <div className="flex justify-between items-center mb-6">
+                  <h3 className="text-xl font-semibold text-mono-text">Election Management</h3>
+                </div>
+
+                <div className="space-y-4">
+                  {elections.map((election) => (
+                    <div key={election.id} className="bg-mono-input/20 rounded-lg p-6 border border-mono-border">
+                      <div className="flex justify-between items-start mb-4">
+                        <div>
+                          <h4 className="text-lg font-semibold text-mono-text">{election.title}</h4>
+                          <p className="text-mono-text-secondary">{election.description}</p>
+                        </div>
+                        <div className="flex gap-2">
+                          {!election.is_declared && (
+                            <button
+                              onClick={() => declareElection(election.id)}
+                              className="bg-mono-success text-mono-bg px-3 py-1 rounded-lg text-sm font-semibold hover:bg-mono-success/80 transition-colors"
+                            >
+                              Declare Results
+                            </button>
+                          )}
+                          <span className={`px-2 py-1 rounded-full text-xs ${election.is_declared ? 'bg-mono-success/20 text-mono-success' : 'bg-mono-warning/20 text-mono-warning'}`}>
+                            {election.is_declared ? 'Declared' : 'Pending'}
+                          </span>
+                        </div>
+                      </div>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-mono-text-secondary">
+                        <p>Start: {new Date(election.start_time).toLocaleString()}</p>
+                        <p>End: {new Date(election.end_time).toLocaleString()}</p>
+                        <p>Candidates: {election.candidates.length}</p>
+                        <p>Type: {election.election_type}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </div>
@@ -329,7 +908,7 @@ const UserProfile = ({ onClose }) => {
   );
 };
 
-const ElectionCard = ({ election, onVote, onViewResults, userVotes }) => {
+const ElectionCard = ({ election, onVote, onViewResults, userVotes, parties }) => {
   const hasVoted = userVotes.some(vote => vote.election_id === election.id);
   const now = new Date();
   const startTime = new Date(election.start_time);
@@ -345,6 +924,11 @@ const ElectionCard = ({ election, onVote, onViewResults, userVotes }) => {
     if (isEnded) return <span className="px-3 py-1 bg-mono-error/20 text-mono-error rounded-full text-sm border border-mono-error/30">Ended</span>;
   };
 
+  const partyMap = parties.reduce((acc, party) => {
+    acc[party.id] = party;
+    return acc;
+  }, {});
+
   return (
     <div className="bg-mono-card backdrop-blur-lg rounded-xl p-6 border border-mono-border hover:border-mono-accent/50 transition-all duration-300 shadow-mono">
       <div className="flex justify-between items-start mb-4">
@@ -358,6 +942,30 @@ const ElectionCard = ({ election, onVote, onViewResults, userVotes }) => {
         <p className="text-sm text-mono-text-secondary">Start: <span className="text-mono-text">{new Date(election.start_time).toLocaleString()}</span></p>
         <p className="text-sm text-mono-text-secondary">End: <span className="text-mono-text">{new Date(election.end_time).toLocaleString()}</span></p>
         <p className="text-sm text-mono-text-secondary">Candidates: <span className="text-mono-text">{election.candidates.length}</span></p>
+        {election.constituency && (
+          <p className="text-sm text-mono-text-secondary">Constituency: <span className="text-mono-text">{election.constituency}</span></p>
+        )}
+      </div>
+
+      {/* Candidate Preview */}
+      <div className="mb-4">
+        <p className="text-sm text-mono-text-secondary mb-2">Candidates:</p>
+        <div className="space-y-1">
+          {election.candidates.slice(0, 3).map((candidate) => {
+            const party = partyMap[candidate.party_id];
+            return (
+              <div key={candidate.id} className="flex items-center gap-2 text-sm">
+                <span className="text-mono-text">{candidate.name}</span>
+                {party && (
+                  <span className="text-mono-text-secondary">({party.symbol} {party.name})</span>
+                )}
+              </div>
+            );
+          })}
+          {election.candidates.length > 3 && (
+            <p className="text-xs text-mono-text-secondary">+{election.candidates.length - 3} more candidates</p>
+          )}
+        </div>
       </div>
 
       {hasVoted && (
@@ -390,9 +998,14 @@ const ElectionCard = ({ election, onVote, onViewResults, userVotes }) => {
   );
 };
 
-const VotingModal = ({ election, onClose, onVoteSubmit }) => {
+const VotingModal = ({ election, onClose, onVoteSubmit, parties }) => {
   const [selectedCandidate, setSelectedCandidate] = useState('');
   const [loading, setLoading] = useState(false);
+
+  const partyMap = parties.reduce((acc, party) => {
+    acc[party.id] = party;
+    return acc;
+  }, {});
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -433,39 +1046,60 @@ const VotingModal = ({ election, onClose, onVoteSubmit }) => {
 
         <form onSubmit={handleSubmit}>
           <div className="space-y-4 mb-6">
-            {election.candidates.map((candidate) => (
-              <label
-                key={candidate.id}
-                className={`block p-4 rounded-lg border-2 cursor-pointer transition-all duration-200 ${
-                  selectedCandidate === candidate.id
-                    ? 'border-mono-accent bg-mono-accent/10'
-                    : 'border-mono-border bg-mono-input/20 hover:border-mono-accent/50'
-                }`}
-              >
-                <input
-                  type="radio"
-                  name="candidate"
-                  value={candidate.id}
-                  checked={selectedCandidate === candidate.id}
-                  onChange={(e) => setSelectedCandidate(e.target.value)}
-                  className="sr-only"
-                />
-                <div className="flex items-center justify-between">
-                  <div>
-                    <h3 className="font-semibold text-mono-text text-lg">{candidate.name}</h3>
-                    <p className="text-mono-accent">{candidate.party}</p>
-                    <p className="text-mono-text-secondary text-sm mt-1">{candidate.description}</p>
-                  </div>
-                  {selectedCandidate === candidate.id && (
-                    <div className="w-6 h-6 bg-mono-accent rounded-full flex items-center justify-center">
-                      <svg className="w-4 h-4 text-mono-bg" fill="currentColor" viewBox="0 0 20 20">
-                        <path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
-                      </svg>
+            {election.candidates.map((candidate) => {
+              const party = partyMap[candidate.party_id];
+              return (
+                <label
+                  key={candidate.id}
+                  className={`block p-4 rounded-lg border-2 cursor-pointer transition-all duration-200 ${
+                    selectedCandidate === candidate.id
+                      ? 'border-mono-accent bg-mono-accent/10'
+                      : 'border-mono-border bg-mono-input/20 hover:border-mono-accent/50'
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name="candidate"
+                    value={candidate.id}
+                    checked={selectedCandidate === candidate.id}
+                    onChange={(e) => setSelectedCandidate(e.target.value)}
+                    className="sr-only"
+                  />
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-4">
+                      {party && party.logo_data && (
+                        <div className="w-12 h-12 bg-mono-input rounded-full flex items-center justify-center">
+                          <img 
+                            src={`data:image/jpeg;base64,${party.logo_data}`} 
+                            alt={party.symbol}
+                            className="w-8 h-8 object-contain"
+                          />
+                        </div>
+                      )}
+                      <div>
+                        <h3 className="font-semibold text-mono-text text-lg">{candidate.name}</h3>
+                        {party && (
+                          <p className="text-mono-accent">
+                            {party.symbol} - {party.name}
+                          </p>
+                        )}
+                        <p className="text-mono-text-secondary text-sm mt-1">{candidate.description}</p>
+                        {candidate.age && (
+                          <p className="text-mono-text-secondary text-xs">Age: {candidate.age}</p>
+                        )}
+                      </div>
                     </div>
-                  )}
-                </div>
-              </label>
-            ))}
+                    {selectedCandidate === candidate.id && (
+                      <div className="w-6 h-6 bg-mono-accent rounded-full flex items-center justify-center">
+                        <svg className="w-4 h-4 text-mono-bg" fill="currentColor" viewBox="0 0 20 20">
+                          <path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                        </svg>
+                      </div>
+                    )}
+                  </div>
+                </label>
+              );
+            })}
           </div>
 
           <div className="flex gap-4">
@@ -573,7 +1207,10 @@ const ResultsModal = ({ electionId, onClose }) => {
                     <span className={`px-2 py-1 rounded-full text-sm font-bold ${index === 0 ? 'bg-mono-accent text-mono-bg' : 'bg-mono-input text-mono-text'}`}>
                       #{index + 1}
                     </span>
-                    <h4 className="font-semibold text-mono-text">{result.candidate_name}</h4>
+                    <div>
+                      <h4 className="font-semibold text-mono-text">{result.candidate_name}</h4>
+                      <p className="text-mono-text-secondary text-sm">{result.party_name}</p>
+                    </div>
                   </div>
                   <div className="text-right">
                     <div className="text-lg font-bold text-mono-text">{result.vote_count} votes</div>
@@ -606,10 +1243,12 @@ const ResultsModal = ({ electionId, onClose }) => {
 
 const Dashboard = () => {
   const [elections, setElections] = useState([]);
+  const [parties, setParties] = useState([]);
   const [userVotes, setUserVotes] = useState([]);
   const [selectedElection, setSelectedElection] = useState(null);
   const [showResults, setShowResults] = useState(null);
   const [showProfile, setShowProfile] = useState(false);
+  const [showAdminPanel, setShowAdminPanel] = useState(false);
   const [loading, setLoading] = useState(true);
   const { user, logout } = useAuth();
 
@@ -619,6 +1258,15 @@ const Dashboard = () => {
       setElections(response.data);
     } catch (error) {
       console.error('Failed to fetch elections:', error);
+    }
+  };
+
+  const fetchParties = async () => {
+    try {
+      const response = await axios.get(`${API}/parties`);
+      setParties(response.data);
+    } catch (error) {
+      console.error('Failed to fetch parties:', error);
     }
   };
 
@@ -633,7 +1281,7 @@ const Dashboard = () => {
 
   useEffect(() => {
     const loadData = async () => {
-      await Promise.all([fetchElections(), fetchUserVotes()]);
+      await Promise.all([fetchElections(), fetchParties(), fetchUserVotes()]);
       setLoading(false);
     };
     loadData();
@@ -676,7 +1324,18 @@ const Dashboard = () => {
             <div className="flex items-center space-x-4">
               <span className="text-mono-text">Welcome, {user?.username}</span>
               {user?.is_admin && (
-                <span className="px-2 py-1 bg-mono-accent/20 text-mono-accent rounded-full text-xs border border-mono-accent/30">Admin</span>
+                <>
+                  <span className="px-2 py-1 bg-mono-accent/20 text-mono-accent rounded-full text-xs border border-mono-accent/30">Admin</span>
+                  <button
+                    onClick={() => setShowAdminPanel(true)}
+                    className="p-2 bg-mono-accent/20 text-mono-accent rounded-lg hover:bg-mono-accent/30 transition-colors border border-mono-accent/30"
+                    title="Admin Panel"
+                  >
+                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z" clipRule="evenodd"/>
+                    </svg>
+                  </button>
+                </>
               )}
               <button
                 onClick={() => setShowProfile(true)}
@@ -723,6 +1382,7 @@ const Dashboard = () => {
                 onVote={handleVote}
                 onViewResults={handleViewResults}
                 userVotes={userVotes}
+                parties={parties}
               />
             ))}
           </div>
@@ -734,6 +1394,7 @@ const Dashboard = () => {
           election={selectedElection}
           onClose={() => setSelectedElection(null)}
           onVoteSubmit={handleVoteSubmit}
+          parties={parties}
         />
       )}
 
@@ -746,6 +1407,10 @@ const Dashboard = () => {
 
       {showProfile && (
         <UserProfile onClose={() => setShowProfile(false)} />
+      )}
+
+      {showAdminPanel && (
+        <AdminPanel onClose={() => setShowAdminPanel(false)} />
       )}
     </div>
   );
