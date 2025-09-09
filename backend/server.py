@@ -381,6 +381,25 @@ async def verify_otp(otp_data: OTPVerification):
     
     return {"message": "Aadhar verified successfully"}
 
+# Admin Routes - Region Management
+@api_router.post("/admin/regions", response_model=Region)
+async def create_region(region_data: RegionCreate, admin_user: User = Depends(get_admin_user)):
+    region = Region(**region_data.dict())
+    await db.regions.insert_one(prepare_for_mongo(region.dict()))
+    return region
+
+@api_router.get("/admin/regions", response_model=List[Region])
+async def get_regions(admin_user: User = Depends(get_admin_user)):
+    regions = await db.regions.find().to_list(length=None)
+    return [Region(**region) for region in regions]
+
+@api_router.delete("/admin/regions/{region_id}")
+async def delete_region(region_id: str, admin_user: User = Depends(get_admin_user)):
+    result = await db.regions.delete_one({"id": region_id})
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Region not found")
+    return {"message": "Region deleted successfully"}
+
 # Admin Routes - Party Management
 @api_router.post("/admin/parties", response_model=Party)
 async def create_party(party_data: PartyCreate, admin_user: User = Depends(get_admin_user)):
